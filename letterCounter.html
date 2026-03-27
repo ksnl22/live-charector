@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>letter counter</title>
+</head>
+<style>
+    
+#main{
+    align-items: center;
+    justify-self: center;
+}
+textarea{
+    width: 300px;
+    height: 100px;
+    font-size: 13px;
+    padding: 10px;
+}
+#counter{
+    margin-top: 8px;
+font-weight: bold;
+color: black;
+}
+.warning{
+    color: brown;
+}
+</style>
+<body>
+    <div id="main">
+<h2>Build a live Character counter</h2>
+  <textarea id="textInput" maxlength="100" placeholder="Type here....." oninput="updateCounter()"></textarea>
+  <div id="counter">0 / 100 characters</div>
+</div>
+</body>
+<script>
+
+let text = document.getElementById("textInput");
+ function updateCounter() {
+
+    let count = text.value.length;
+    if(count>100)
+    {
+        text.style.color='red'
+    }
+    else
+        {
+        text.style.color='black'
+
+        document.getElementById("counter").innerText = count + " / 100 characters";
+    }
+}
+</script>
+</html>
+
+
